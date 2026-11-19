@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="成长主页标志">
+  <rect width="64" height="64" rx="15" fill="#b04a25"/>
+  <g stroke="#fff8f2" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M18 21h28"/>
+    <path d="M18 32h20"/>
+    <path d="M18 43h24"/>
+  </g>
+</svg>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习记录 · 我的成长主页</title>
+<meta name="description" content="从 2026 年 9 月开始的个人学习记录：每条都写清时间、学了什么、遇到什么问题、怎么解决或还没解决。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('growth.theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || saved === '"dark"' || (!saved && prefersDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">成</span>
+      <span>我的成长主页<span class="brand-sub">Growth Notes</span></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="learning.html" aria-current="page">学习记录</a></li>
+        <li><a href="skills.html">技能展示</a></li>
+        <li><a href="projects.html">项目作品</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page-main">
+  <div class="container">
+
+    <header class="page-head">
+      <p class="eyebrow">学习记录 · Log</p>
+      <h1>这学期，我卡住过，然后弄懂了什么</h1>
+      <p class="lede">
+        从 2026 年 9 月开始记。每一条都回答四个问题：学了什么、遇到什么问题、怎么解决、还有哪些没解决。
+        按时间从上往下读，就是这学期的一条线索；页面底部的表单可以直接补一条，新记录会接在最后，并存在本机浏览器里。
+      </p>
+      <p class="meta-line">共 <span id="record-count">5</span> 条 · 最近更新 2026-11-17</p>
+    </header>
+
+    <!-- 筛选与搜索 -->
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="按标签筛选学习记录">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="C语言" aria-pressed="false">C 语言</button>
+        <button class="chip" type="button" data-filter="Web前端" aria-pressed="false">Web 前端</button>
+        <button class="chip" type="button" data-filter="AI" aria-pressed="false">AI</button>
+        <button class="chip" type="button" data-filter="数学" aria-pressed="false">数学</button>
+        <button class="chip" type="button" data-filter="工具" aria-pressed="false">工具</button>
+        <button class="chip" type="button" data-filter="其他" aria-pressed="false">其他</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <label class="visually-hidden" for="q">搜索学习记录</label>
+        <input id="q" type="search" placeholder="搜索记录里的关键词…" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- 学习记录时间线 -->
+    <ol class="timeline" id="timeline">
+
+      <!-- r1 -->
+      <li data-entry data-tag="C语言" id="r1">
+        <article class="record">
+          <div class="record-top">
+            <time datetime="2026-09-22">2026-09-22</time>
+            <span class="tag">C 语言</span>
+          </div>
+          <h3>从「能看懂」到「能改对」：C 语言实验 1 的七个坑</h3>
+          <dl>
+            <div><dt>学了什么</dt><dd>表达式求值与优先级、整数除法、scanf / printf 的格式匹配、short 的符号位与基本位运算。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>改错题里 <code>5 / 9</code> 的结果永远是 0；<code>scanf("%d", n)</code> 少写一个 <code>&amp;</code> 程序直接崩；把 <code>double</code> 用 <code>%f</code> 打印出来是一串乱数。</dd></div>
+            <div><dt>怎么解决</dt><dd>把每个 bug 按「现象 → 原因 → 改法」抄进笔记；改完再跑一遍，用输入输出对比确认真的修好了，而不是「看起来对了」。</dd></div>
+            <div><dt>还没解决</dt><dd class="is-open">位段提取 <code>(x &gt;&gt; m) &amp; ((1u &lt;&lt; n) - 1)</code> 还是靠背，没有完全自己想通。</dd></div>
+          </dl>
+        </article>
+      </li>
+
+      <!-- r2 -->
+      <li data-entry data-tag="Web前端" id="r2">
+        <article class="record">
+          <div class="record-top">
+            <time datetime="2026-10-20">2026-10-20</time>
+            <span class="tag">Web 前端</span>
+          </div>
+          <h3>用原生 JS 做一个校园失物招领页</h3>
+          <dl>
+            <div><dt>学了什么</dt><dd>HTML 语义化结构、CSS Grid 布局、用 <code>localStorage</code> 存数据、用户输入要先转义再渲染。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>刷新页面后刚发布的失物信息全没了；搜索关键词时，输入 <code>&lt;b&gt;</code> 这类字符会被当成标签渲染出来。</dd></div>
+            <div><dt>怎么解决</dt><dd>数据改成 JSON 存进 <code>localStorage</code>，打开页面时读回来；所有用户输入统一过一遍转义函数再插入页面。</dd></div>
+            <div><dt>还没解决</dt><dd class="is-open">纯前端没有后端，换一台电脑数据就没了；下一步想学 Node.js 或 Supabase。</dd></div>
+          </dl>
+        </article>
+      </li>
+
+      <!-- r3 -->
+      <li data-entry data-tag="AI" id="r3">
+        <article class="record">
+          <div class="record-top">
+            <time datetime="2026-11-03">2026-11-03</time>
+            <span class="tag">AI</span>
+          </div>
+          <h3>被 Transformer 的 Q、K、V 绕晕之后</h3>
+          <dl>
+            <div><dt>学了什么</dt><dd>自注意力（Self-Attention）里 Query 是「我想找什么」、Key 是「我能提供什么」、Value 是「真正取回的内容」；多头注意力是多个视角并行，最后拼接。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>一直分不清 K 和 V 到底谁被加权；也不理解「多头」到底多在哪，以为只是把模型变大。</dd></div>
+            <div><dt>怎么解决</dt><dd>用「去图书馆找书」的比喻写了 200 字笔记：你先说需求（Q），再看书脊标签（K），最后拿走内容（V）；再把 <code>score = QKᵀ</code> 的矩阵形状手推了一遍。</dd></div>
+            <div><dt>还没解决</dt><dd class="is-open">位置编码和注意力掩码（mask）还没自己写过代码，只停留在看懂公式。</dd></div>
+          </dl>
+        </article>
+      </li>
+
+      <!-- r4 -->
+      <li data-entry data-tag="数学" id="r4">
+        <article class="record">
+          <div class="record-top">
+            <time datetime="2026-11-10">2026-11-10</time>
+            <span class="tag">数学</span>
+          </div>
+          <h3>极限的 ε-δ 定义：用「误差窗口」去理解</h3>
+          <dl>
+            <div><dt>学了什么</dt><dd>数列极限与函数极限的定义，以及怎么用定义证明一个简单的极限。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>看到「对任意 ε &gt; 0，存在 N……」就不知道从哪一步开始放缩，证明写两句就卡住。</dd></div>
+            <div><dt>怎么解决</dt><dd>先在数轴上画出「多久之后进入误差窗口」，再从结论倒着找 N；把 6 道例题的放缩套路整理成一页纸。</dd></div>
+            <div><dt>还没解决</dt><dd class="is-open">证明题还是慢，经常卡在不等式的技巧上，需要多练。</dd></div>
+          </dl>
+        </article>
+      </li>
+
+      <!-- r5 -->
+      <li data-entry data-tag="工具" id="r5">
+        <article class="record">
+          <div class="record-top">
+            <time datetime="2026-11-17">2026-11-17</time>
+            <span class="tag">工具</span>
+          </div>
+          <h3>开始用 Git 管作业：从「最终版.docx」到语义化提交</h3>
+          <dl>
+            <div><dt>学了什么</dt><dd><code>git init / add / commit</code>、分支、<code>.gitignore</code>，以及提交信息用 <code>feat</code> / <code>fix</code> / <code>docs</code> 前缀区分改动类型。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>第一次把整个资料文件夹全提交了，仓库一下变得很大；提交信息清一色「update」，回头看根本不知道改了什么。</dd></div>
+            <div><dt>怎么解决</dt><dd>写 <code>.gitignore</code> 排除缓存和大文件；给自己定了提交信息模板，一次提交只做一件事。</dd></div>
+            <div><dt>还没解决</dt><dd class="is-open">还不会处理合并冲突（merge conflict），也没提过 Pull Request。</dd></div>
+          </dl>
+        </article>
+      </li>
+
+    </ol>
+
+    <p class="empty" id="empty-state" hidden>没有匹配的记录，换个关键词或标签试试。</p>
+
+    <!-- 新增记录（数据存在浏览器 localStorage） -->
+    <section class="record-form-wrap" aria-labelledby="add-title">
+      <div class="panel">
+        <h2 id="add-title">补一条记录</h2>
+        <p class="hint">
+          学完新东西就顺手记一条。这里没有服务器，记录保存在你当前浏览器的 localStorage 里；
+          想永久保存，可以点「导出 JSON」，再手动补进 HTML。
+        </p>
+
+        <form id="record-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-date">时间 <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="f-date" name="date" required>
+              <span class="error" data-error-for="f-date" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-tag">标签 <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-tag" name="tag" required>
+                <option value="">请选择</option>
+                <option>C语言</option>
+                <option>Web前端</option>
+                <option>AI</option>
+                <option>数学</option>
+                <option>工具</option>
+                <option>其他</option>
+              </select>
+              <span class="error" data-error-for="f-tag" aria-live="polite"></span>
+            </div>
+
+            <div class="field span-2">
+              <label for="f-title">标题 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="f-title" name="title" maxlength="40" placeholder="例如：终于搞懂了指针和数组名的区别" required>
+              <span class="error" data-error-for="f-title" aria-live="polite"></span>
+            </div>
+
+            <div class="field span-2">
+              <label for="f-learned">学了什么 <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-learned" name="learned" rows="3" placeholder="用一两句话写清楚知识点，不要只写「学了 XX」" required></textarea>
+              <span class="error" data-error-for="f-learned" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-problem">遇到什么问题 <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-problem" name="problem" rows="3" placeholder="越具体越好：报错信息、错误现象、想不通的地方" required></textarea>
+              <span class="error" data-error-for="f-problem" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-solved">怎么解决 / 还没解决</label>
+              <textarea id="f-solved" name="solved" rows="3" placeholder="查了什么、试了什么、最后怎么好的；没解决就写卡在哪"></textarea>
+              <span class="help">可以留空，留空时显示「待解决」。</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">保存这条记录</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="export-btn">导出 JSON</button>
+            <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="note">提交后仅保存在本机浏览器；清空浏览器数据会丢失，重要内容记得导出。</p>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

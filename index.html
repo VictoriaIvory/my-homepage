@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于我 · 我的成长主页</title>
+<meta name="description" content="一名软件工程大一学生的成长主页：学习记录、技能证据、项目作品与联系方式。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* 尽早套用主题，避免刷新时闪白 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('growth.theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || saved === '"dark"' || (!saved && prefersDark)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) { /* 隐私模式下 localStorage 不可用，忽略 */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<!-- ============ 页头（全站一致） ============ -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">成</span>
+      <span>我的成长主页<span class="brand-sub">Growth Notes</span></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html" aria-current="page">首页</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html">技能展示</a></li>
+        <li><a href="projects.html">项目作品</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page-main">
+  <div class="container">
+
+    <!-- ============ 首屏 ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">关于我 · About</p>
+        <h1 class="hero-title" id="hero-title">把不会的东西，<br><em>一条条记下来。</em></h1>
+        <p class="hero-lede">
+          我是华中科技大学软件学院软件工程专业 2026 级本科生，现在大一上。
+          这个主页不是交完就扔的作业，而是一个会一直更新的地方：记下我学过什么、卡在哪里、后来怎么想通的。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="learning.html">
+            看我的学习记录
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="projects.html">看项目作品</a>
+        </div>
+      </div>
+
+      <!-- 最新一条记录，直接展示“持续更新” -->
+      <aside class="record-card" aria-labelledby="latest-title">
+        <header>
+          <h2 id="latest-title">最新记录</h2>
+          <span class="stamp">LATEST</span>
+        </header>
+        <p class="date">2026-11-17 · 工具</p>
+        <h3>开始用 Git 管自己的作业</h3>
+        <p>从「最终版.docx」「最终版2.docx」换成了带提交信息的版本库：feat、fix、docs 各管一件事，回退的时候不用再猜。</p>
+        <div class="card-foot">
+          <span>第 5 条记录</span>
+          <a href="learning.html#r5">展开全文 →</a>
+        </div>
+      </aside>
+    </section>
+
+    <ul class="stats" aria-label="主页概况">
+      <li><span class="num">5</span><span class="label">条学习记录（持续增加）</span></li>
+      <li><span class="num">3</span><span class="label">个动手做过的项目</span></li>
+      <li><span class="num">2026.09</span><span class="label">从大一上开始记起</span></li>
+    </ul>
+
+    <!-- ============ 名片 ============ -->
+    <section class="section" aria-labelledby="card-title">
+      <p class="eyebrow">名片 · Profile</p>
+      <h2 id="card-title" style="font-size:clamp(26px,3.6vw,34px)">先认识一下</h2>
+      <div class="grid grid-3" style="margin-top:24px">
+        <div class="panel">
+          <h3 style="font-size:18px;margin-bottom:10px">我是谁</h3>
+          <p style="font-size:14.5px;color:var(--ink-soft);margin:0">
+            我叫<strong>你的名字</strong>，软件工程 2026 级本科生。
+            目前住在教学楼、图书馆和食堂三点一线之间。
+          </p>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:18px;margin-bottom:10px">我在学什么</h3>
+          <p style="font-size:14.5px;color:var(--ink-soft);margin:0">
+            C 语言程序设计、微积分、线性代数，外加自己摸的 HTML / CSS / JavaScript；
+            最近在跟信息技术导论里的 Transformer 和自注意力较劲。
+          </p>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:18px;margin-bottom:10px">一句话介绍</h3>
+          <p style="font-size:14.5px;color:var(--ink-soft);margin:0">
+            一个会把「今天没看懂的东西」写下来、过几天再回来补的人。
+            目标是四年后回头看，这里有一整条从不会到会的轨迹。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面导览 ============ -->
+    <section class="section" aria-labelledby="nav-title">
+      <p class="eyebrow">导览 · Index</p>
+      <h2 id="nav-title" style="font-size:clamp(26px,3.6vw,34px)">这个主页里有什么</h2>
+      <div class="entry-links" style="margin-top:24px">
+        <a class="entry-link" href="learning.html">
+          <span class="idx">01</span>
+          <span>
+            <span class="t">学习记录</span><br>
+            <span class="d">每条都写清：时间、学了什么、卡在哪、怎么解决或还没解决</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry-link" href="skills.html">
+          <span class="idx">02</span>
+          <span>
+            <span class="t">技能展示</span><br>
+            <span class="d">不只写「熟悉 / 了解」，每条技能都配代码片段或作品作证据</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry-link" href="projects.html">
+          <span class="idx">03</span>
+          <span>
+            <span class="t">项目作品</span><br>
+            <span class="d">解决什么问题、我负责什么、用了什么技术、最大的困难是什么</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry-link" href="contact.html">
+          <span class="idx">04</span>
+          <span>
+            <span class="t">联系方式</span><br>
+            <span class="d">邮箱和 GitHub；不放手机号、住址这类隐私信息</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <blockquote class="quote">
+      「不会」不是问题，不记下来才是。
+      <cite>—— 写给自己的第一句话，2026 年 9 月</cite>
+    </blockquote>
+
+  </div>
+</main>
+
+<!-- ============ 页脚（全站一致） ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

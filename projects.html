@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目作品 · 我的成长主页</title>
+<meta name="description" content="三个动手做过的项目：校园失物招领页、C 语言实验练习、以及这个成长主页本身。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('growth.theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || saved === '"dark"' || (!saved && prefersDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">成</span>
+      <span>我的成长主页<span class="brand-sub">Growth Notes</span></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html">技能展示</a></li>
+        <li><a href="projects.html" aria-current="page">项目作品</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page-main">
+  <div class="container">
+
+    <header class="page-head">
+      <p class="eyebrow">项目作品 · Work</p>
+      <h1>三个真的动手做完的东西</h1>
+      <p class="lede">
+        每个项目都按同一个格式写：解决什么问题、我负责什么、用了什么技术、最大的困难是什么。
+        都不是「跟着教程抄一遍」的项目——至少有一个地方是我自己卡住、自己爬出来的。
+      </p>
+    </header>
+
+    <!-- 项目 01 -->
+    <article class="project">
+      <div class="project-no" aria-hidden="true">01</div>
+      <div class="project-body">
+        <h2>校园失物招领页（纯前端）</h2>
+        <p class="project-sub">2026.10 · 个人项目 · 课程练习延伸</p>
+
+        <dl>
+          <div><dt>解决的问题</dt><dd>班级群里丢东西的消息刷屏，想找「谁捡到校园卡」只能翻聊天记录。做一个能自己发布、能按关键词搜的页面。</dd></div>
+          <div><dt>我负责</dt><dd>单人完成全部：需求拆解、页面结构、交互逻辑、测试、Git 版本管理、部署。</dd></div>
+          <div><dt>用的技术</dt><dd>原生 HTML / CSS / JavaScript，数据存在 localStorage，用 GitHub Pages 部署。</dd></div>
+          <div><dt>最大的困难</dt><dd class="hard">
+            <div class="callout">
+              一开始为了省事，直接把用户输入拼进 <code>innerHTML</code>。测试时输入 <code>&lt;img src=x onerror=alert(1)&gt;</code>，页面真的弹了窗。
+              后来改成所有输入先转义再渲染，并给图片加了 500KB 限制——这是我第一次真正理解「所有输入都不可信」。
+            </div>
+          </dd></div>
+        </dl>
+
+        <div class="tech-row">
+          <span class="tech">HTML</span>
+          <span class="tech">CSS Grid</span>
+          <span class="tech">JavaScript</span>
+          <span class="tech">localStorage</span>
+          <span class="tech">GitHub Pages</span>
+        </div>
+
+        <div class="project-links">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/your-username/campus-lost-and-found">代码仓库（示例链接）</a>
+          <a class="btn btn-ghost btn-sm" href="learning.html#r2">当时的记录</a>
+        </div>
+
+        <pre class="repo-tree"><span class="dim">campus-lost-and-found/</span>
+├─ index.html            <span class="dim">页面 + 样式 + 逻辑（单文件）</span>
+├─ README.md             <span class="dim">功能清单、运行方式、部署步骤</span>
+├─ .gitignore
+└─ .github/workflows/pages.yml</pre>
+      </div>
+    </article>
+
+    <!-- 项目 02 -->
+    <article class="project">
+      <div class="project-no" aria-hidden="true">02</div>
+      <div class="project-body">
+        <h2>C 语言实验练习与错误清单</h2>
+        <p class="project-sub">2026.09 – 至今 · 课程项目 · 单人</p>
+
+        <dl>
+          <div><dt>解决的问题</dt><dd>C 语言基础不牢，实验改错题总在同一类地方出错。目标不是刷完题，而是把每次踩的坑变成能复习的清单。</dd></div>
+          <div><dt>我负责</dt><dd>全部：8 次实验的改错题、编程题、实验报告；额外整理了一份「现象 → 原因 → 改法」的错误清单。</dd></div>
+          <div><dt>用的技术</dt><dd>C（C99）、Educoder 在线判题、VS Code + gcc 本地调试。</dd></div>
+          <div><dt>最大的困难</dt><dd class="hard">
+            <div class="callout">
+              位运算和整数除法。以前靠「看答案」，后来逼自己把每一位手算出来，再把中间变量打印出来对照。
+              实验报告还有严格的文件命名规范——差一个字符就等于没交，这一点也吃过亏。
+            </div>
+          </dd></div>
+        </dl>
+
+        <div class="tech-row">
+          <span class="tech">C</span>
+          <span class="tech">gcc</span>
+          <span class="tech">VS Code</span>
+          <span class="tech">Educoder</span>
+        </div>
+
+        <div class="project-links">
+          <a class="btn btn-ghost btn-sm" href="skills.html#evidence">看位运算代码</a>
+          <a class="btn btn-ghost btn-sm" href="learning.html#r1">当时的记录</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 项目 03 -->
+    <article class="project">
+      <div class="project-no" aria-hidden="true">03</div>
+      <div class="project-body">
+        <h2>这个成长主页</h2>
+        <p class="project-sub">2026.11 · 个人项目 · 单人</p>
+
+        <dl>
+          <div><dt>解决的问题</dt><dd>学习记录散在文件夹、聊天记录和脑子里，找实习或参加竞赛时拿不出一份能看的「名片」。</dd></div>
+          <div><dt>我负责</dt><dd>设计、编码、内容整理、Git 提交、本地部署与自测；没有用任何模板和框架。</dd></div>
+          <div><dt>用的技术</dt><dd>原生 HTML / CSS / JavaScript；localStorage 存新增记录；一套 CSS 变量管理深浅两套主题。</dd></div>
+          <div><dt>最大的困难</dt><dd class="hard">
+            <div class="callout">
+              5 个页面要共用导航、样式和主题，又不想引入框架。最后的做法是「一份 style.css + 一份 main.js」，
+              页面只保留内容结构；深色模式用 <code>data-theme</code> 属性加 CSS 变量切换，刷新时用一小段内联脚本避免闪白。
+            </div>
+          </dd></div>
+        </dl>
+
+        <div class="tech-row">
+          <span class="tech">HTML</span>
+          <span class="tech">CSS 变量</span>
+          <span class="tech">JavaScript</span>
+          <span class="tech">localStorage</span>
+          <span class="tech">Git</span>
+        </div>
+
+        <div class="project-links">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/your-username/my-growth-homepage">代码仓库（示例链接）</a>
+          <a class="btn btn-primary btn-sm" href="learning.html">试试新增一条记录</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="note-strip" style="margin-top:36px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <p>
+        <strong>关于链接：</strong>仓库地址里的 <code>your-username</code> 是占位符，提交前请换成你的 GitHub 用户名；
+        如果暂时不打算公开代码，可以把这两个按钮改成本地说明，不要放打不开的链接。
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

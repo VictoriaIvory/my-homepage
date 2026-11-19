@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技能展示 · 我的成长主页</title>
+<meta name="description" content="不只写「熟悉 / 了解」：每项技能都写清楚用它做过什么，并附上代码片段、项目或截图作为证据。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('growth.theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || saved === '"dark"' || (!saved && prefersDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">成</span>
+      <span>我的成长主页<span class="brand-sub">Growth Notes</span></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html" aria-current="page">技能展示</a></li>
+        <li><a href="projects.html">项目作品</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page-main">
+  <div class="container">
+
+    <header class="page-head">
+      <p class="eyebrow">技能展示 · Skills</p>
+      <h1>我到底会什么，用东西证明</h1>
+      <p class="lede">
+        这里不写「熟悉 / 了解 / 精通」。每一项技能都回答两个问题：我用它做过什么？证据在哪里？
+        证据可以是代码片段、作品链接，或者页面本身。
+      </p>
+    </header>
+
+    <div class="note-strip" style="margin-bottom:32px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <p>
+        判断标准很简单：把这句话里的技能名词去掉，剩下的内容还站得住吗？
+        「熟悉 JavaScript」站不住；「用 JavaScript 写过表单校验、localStorage 持久化和 XSS 转义」才站得住。
+      </p>
+    </div>
+
+    <!-- 技能卡片 -->
+    <div class="grid grid-2" style="align-items:stretch">
+
+      <article class="skill-card">
+        <header>
+          <h2>C 语言</h2>
+          <span class="since">2026.09 起 · 课程</span>
+        </header>
+        <p class="claim">用来写课程实验，也用来练习「先把错误分类再修」。</p>
+        <ul>
+          <li>完成 8 次课程实验里的改错题与编程题：表达式、循环、数组、函数、指针入门、位运算。</li>
+          <li>写过一个点分十进制 IP 地址解析的小练习，用位运算拆出四段。</li>
+          <li>每次实验后整理「现象 → 原因 → 改法」清单，期末直接当复习材料。</li>
+        </ul>
+        <footer>
+          <span class="pill">Educoder 实验</span>
+          <span class="pill">VS Code 调试</span>
+          <a class="pill" href="#evidence" style="text-decoration:none">看代码证据 ↓</a>
+        </footer>
+      </article>
+
+      <article class="skill-card">
+        <header>
+          <h2>HTML / CSS</h2>
+          <span class="since">2026.10 起 · 自学 + 项目</span>
+        </header>
+        <p class="claim">用来把想法变成一个能在浏览器里打开的页面。</p>
+        <ul>
+          <li>失物招领页：语义化标签、Grid 两栏布局、移动端断点适配。</li>
+          <li>这个主页：一套 CSS 变量管深浅两套主题，纸质感背景、响应式导航。</li>
+          <li>会用 <code>:focus-visible</code>、<code>prefers-reduced-motion</code>、<code>skip-link</code> 做基础无障碍。</li>
+        </ul>
+        <footer>
+          <span class="pill">Grid / Flex</span>
+          <span class="pill">CSS 变量</span>
+          <span class="pill">响应式</span>
+        </footer>
+      </article>
+
+      <article class="skill-card">
+        <header>
+          <h2>JavaScript</h2>
+          <span class="since">2026.10 起 · 自学 + 项目</span>
+        </header>
+        <p class="claim">用来让页面「记住东西」和「守住输入」。</p>
+        <ul>
+          <li>失物招领页：发布表单 → 校验 → localStorage 存储 → 列表渲染 → 关键词搜索。</li>
+          <li>所有用户输入先转义再插入，避免 XSS；图片限制 500KB。</li>
+          <li>这个主页：学习记录表单、标签筛选、主题记忆、复制邮箱，全是原生 JS，没有框架。</li>
+        </ul>
+        <footer>
+          <span class="pill">DOM</span>
+          <span class="pill">localStorage</span>
+          <span class="pill">表单校验</span>
+        </footer>
+      </article>
+
+      <article class="skill-card">
+        <header>
+          <h2>Git / GitHub</h2>
+          <span class="since">2026.10 起 · 项目</span>
+        </header>
+        <p class="claim">用来管住「最终版 2 改 3 真的最终.docx」。</p>
+        <ul>
+          <li>用 GitHub Desktop 管理失物招领项目的 5 个版本，从 v0.1.0 到 v1.0.0。</li>
+          <li>会写 <code>.gitignore</code> 排除缓存和大文件，避免仓库被撑大。</li>
+          <li>提交信息按 <code>feat</code> / <code>fix</code> / <code>docs</code> / <code>chore</code> 分类，一次只做一件事。</li>
+        </ul>
+        <footer>
+          <span class="pill">版本管理</span>
+          <span class="pill">GitHub Pages</span>
+          <a class="pill" href="#evidence" style="text-decoration:none">看提交证据 ↓</a>
+        </footer>
+      </article>
+
+      <article class="skill-card">
+        <header>
+          <h2>Python（基础）</h2>
+          <span class="since">2026.10 起 · 小工具</span>
+        </header>
+        <p class="claim">用来做批处理，不拿它吹牛。</p>
+        <ul>
+          <li>写脚本批量重命名课程资料、把一批文本整理成 Markdown 目录。</li>
+          <li>用 <code>pathlib</code> 遍历文件夹、按扩展名分类，避免手动点几百次。</li>
+          <li>目前只会写几十行的小脚本，还不熟悉类和工程化。</li>
+        </ul>
+        <footer>
+          <span class="pill">pathlib</span>
+          <span class="pill">小脚本</span>
+        </footer>
+      </article>
+
+      <article class="skill-card">
+        <header>
+          <h2>Markdown / 笔记</h2>
+          <span class="since">2026.09 起 · 习惯</span>
+        </header>
+        <p class="claim">用来让「学过」真的留下痕迹。</p>
+        <ul>
+          <li>课程笔记、错题清单、README 全部用 Markdown 写，带标题层级和代码块。</li>
+          <li>会用表格、折叠块、任务列表组织内容，让别人能快速扫读。</li>
+          <li>给每门课维护一个「待解决」清单，下次上课前先看它。</li>
+        </ul>
+        <footer>
+          <span class="pill">文档写作</span>
+          <span class="pill">知识整理</span>
+        </footer>
+      </article>
+
+    </div>
+
+    <!-- 证据：代码片段 -->
+    <section class="evidence" id="evidence" aria-labelledby="ev-title">
+      <p class="eyebrow">证据 · Evidence</p>
+      <h2 id="ev-title" style="font-size:clamp(26px,3.6vw,34px)">代码片段</h2>
+      <p style="color:var(--ink-soft);max-width:70ch">
+        下面三段都是我真实写过、跑过的东西：一段课程实验里的位运算，一段项目里的存储与转义，以及项目的提交约定。
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="技能证据切换">
+        <button class="tab" id="tab-c" role="tab" aria-selected="true" aria-controls="panel-c" type="button">C 语言 · 位段提取</button>
+        <button class="tab" id="tab-js" role="tab" aria-selected="false" aria-controls="panel-js" tabindex="-1" type="button">JavaScript · 存储与转义</button>
+        <button class="tab" id="tab-git" role="tab" aria-selected="false" aria-controls="panel-git" tabindex="-1" type="button">Git · 提交约定</button>
+      </div>
+
+      <div class="tab-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" tabindex="0">
+        <div class="evidence-box">
+          <div>
+            <pre class="code"><code><span class="c">/* 实验 1-2：取出 16 位整数 x 中从第 m 位开始的 n 位，并左靠齐 */</span>
+<span class="k">unsigned short</span> <span class="f">extract_left</span>(<span class="k">unsigned short</span> x, <span class="k">int</span> m, <span class="k">int</span> n) {
+    <span class="k">unsigned short</span> mask  = (<span class="k">unsigned short</span>)((<span class="n">1u</span> &lt;&lt; n) - <span class="n">1</span>); <span class="c">/* n 个 1 */</span>
+    <span class="k">unsigned short</span> field = (x &gt;&gt; m) &amp; mask;                 <span class="c">/* 先右移，再按位与 */</span>
+    <span class="k">return</span> (<span class="k">unsigned short</span>)(field &lt;&lt; (<span class="n">16</span> - n));             <span class="c">/* 挪到最高位 */</span>
+}</code></pre>
+            <p class="code-cap">这是实验 1-2 的核心函数。先构造 n 位掩码，右移取出目标段，再左移对齐到最高位。</p>
+          </div>
+          <div class="demo">
+            <h3>这段代码说明了什么</h3>
+            <ul>
+              <li>会用掩码（mask）做位段提取，而不是硬背答案。</li>
+              <li>知道位运算的优先级，所以每一步都加了括号。</li>
+              <li>在 Educoder 上跑通了三组测试数据（m=4, n=4 等）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-js" role="tabpanel" aria-labelledby="tab-js" tabindex="0" hidden>
+        <div class="evidence-box">
+          <div>
+            <pre class="code"><code><span class="k">const</span> KEY = <span class="s">'lost-found.items'</span>;  <span class="c">// localStorage 里存一个数组</span>
+
+<span class="c">/* 用户输入一律先转义，再拼进页面 */</span>
+<span class="k">function</span> <span class="f">escapeHtml</span>(str) {
+  <span class="k">return</span> <span class="n">String</span>(str).<span class="f">replace</span>(<span class="s">/[&amp;&lt;&gt;"']/g</span>, ch =&gt; ({
+    <span class="s">'&amp;'</span>: <span class="s">'&amp;amp;'</span>, <span class="s">'&lt;'</span>: <span class="s">'&amp;lt;'</span>, <span class="s">'&gt;'</span>: <span class="s">'&amp;gt;'</span>,
+    <span class="s">'"'</span>: <span class="s">'&amp;quot;'</span>, <span class="s">"'"</span>: <span class="s">'&amp;#39;'</span>
+  })[ch]);
+}
+
+<span class="c">/* 发布失物：最新的排在最前面 */</span>
+<span class="k">function</span> <span class="f">saveItem</span>(item) {
+  <span class="k">const</span> list = <span class="n">JSON</span>.<span class="f">parse</span>(localStorage.<span class="f">getItem</span>(KEY) || <span class="s">'[]'</span>);
+  list.<span class="f">unshift</span>({ ...item, id: <span class="n">Date</span>.<span class="f">now</span>() });
+  localStorage.<span class="f">setItem</span>(KEY, <span class="n">JSON</span>.<span class="f">stringify</span>(list));
+  <span class="f">render</span>();
+}</code></pre>
+            <p class="code-cap">失物招领项目中真实使用的存储与转义逻辑，解决「刷新就丢」和「输入被当成 HTML」两个问题。</p>
+          </div>
+          <div class="demo">
+            <h3>这段代码说明了什么</h3>
+            <ul>
+              <li>理解 localStorage 只能存字符串，所以用 JSON 序列化。</li>
+              <li>知道不能把用户输入直接交给 innerHTML。</li>
+              <li>新数据插到数组头部，列表天然按时间倒序。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-git" role="tabpanel" aria-labelledby="tab-git" tabindex="0" hidden>
+        <div class="evidence-box">
+          <div>
+            <pre class="code"><code><span class="c"># .gitignore —— 别把缓存和系统文件提交上去</span>
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+*.log
+
+<span class="c"># 提交信息约定：一次提交只做一件事</span>
+feat:  新增发布表单，数据写入 localStorage
+fix:   搜索框输入 &lt;b&gt; 时被当成标签渲染（补转义）
+docs:  补 README 运行方式与部署说明
+chore: 初始化仓库，添加 .gitignore</code></pre>
+            <p class="code-cap">失物招领项目实际使用的忽略规则与提交信息格式（共 5 个版本，v0.1.0 → v1.0.0）。</p>
+          </div>
+          <div class="demo">
+            <h3>这段代码说明了什么</h3>
+            <ul>
+              <li>知道仓库体积是怎么被大文件和缓存撑大的。</li>
+              <li>提交信息能让人一眼看出这次改动的性质。</li>
+              <li>版本号和功能一一对应，回退时不用猜。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 还在学 -->
+    <section class="learning-next" aria-labelledby="next-title">
+      <h2 id="next-title">还在学、还没把握的</h2>
+      <p style="margin-bottom:12px;color:var(--muted);font-size:14px">写清楚这些，比假装什么都会更有用：</p>
+      <ul>
+        <li><strong>算法与数据结构</strong>：只会课堂上的线性表和简单排序，LeetCode 还没开始刷。</li>
+        <li><strong>后端</strong>：不知道接口、数据库、部署具体怎么串起来。</li>
+        <li><strong>英语技术阅读</strong>：读官方文档很慢，经常要逐句翻译。</li>
+        <li><strong>项目协作</strong>：还没和别人一起用 Git 分支开发过，不会处理冲突。</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系方式 · 我的成长主页</title>
+<meta name="description" content="邮箱与 GitHub。页面提供留言表单，不公开手机号、住址等隐私信息。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('growth.theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || saved === '"dark"' || (!saved && prefersDark)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">成</span>
+      <span>我的成长主页<span class="brand-sub">Growth Notes</span></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html">技能展示</a></li>
+        <li><a href="projects.html">项目作品</a></li>
+        <li><a href="contact.html" aria-current="page">联系方式</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page-main">
+  <div class="container">
+
+    <header class="page-head">
+      <p class="eyebrow">联系方式 · Contact</p>
+      <h1>想聊课程、项目，或者只是打个招呼</h1>
+      <p class="lede">
+        优先用邮箱，我基本每天都会看。GitHub 上有我的练习代码。
+        为了安全，这个页面不放手机号、家庭住址和身份证号。
+      </p>
+    </header>
+
+    <div class="contact-grid">
+
+      <!-- 左：联系方式 -->
+      <section class="contact-card" aria-labelledby="info-title">
+        <h2 id="info-title">可以直接找到我</h2>
+
+        <div class="contact-item">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+          </span>
+          <span class="txt">
+            <span class="k">邮箱 / EMAIL</span>
+            <a class="v" id="email-link" href="mailto:hello@example.com">hello@example.com</a>
+          </span>
+          <button class="copy" type="button" data-copy="hello@example.com">复制</button>
+        </div>
+
+        <div class="contact-item">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          </span>
+          <span class="txt">
+            <span class="k">GitHub</span>
+            <a class="v" href="https://github.com/your-username">github.com/your-username</a>
+          </span>
+          <button class="copy" type="button" data-copy="https://github.com/your-username">复制</button>
+        </div>
+
+        <div class="contact-item">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H19v-5"/></svg>
+          </span>
+          <span class="txt">
+            <span class="k">身份 / STATUS</span>
+            <span class="v">软件工程 2026 级本科生（大一上）</span>
+          </span>
+        </div>
+
+        <p class="privacy-note">
+          隐私说明：只公开邮箱与 GitHub 主页，不公开手机号、宿舍地址、身份证号和学号。
+          收到邮件我会尽快回复；如果是课程问题，写清楚课程名和具体卡住的地方，我能回得更快。
+        </p>
+      </section>
+
+      <!-- 右：留言表单 -->
+      <section class="form-panel panel" aria-labelledby="form-title">
+        <h2 id="form-title">给我留句话</h2>
+        <p class="hint">
+          这个表单没有后端：点「生成邮件」会把内容填进你的邮件客户端，由你确认发送。
+          你也可以先点「复制内容」，再自己粘贴到邮箱里。
+        </p>
+
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">怎么称呼你 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="c-name" name="name" autocomplete="name" maxlength="20" placeholder="例如：王同学" required>
+              <span class="error" data-error-for="c-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-email">你的邮箱 <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="c-email" name="email" autocomplete="email" maxlength="60" placeholder="name@example.com" required>
+              <span class="error" data-error-for="c-email" aria-live="polite"></span>
+            </div>
+
+            <div class="field span-2">
+              <label for="c-topic">主题</label>
+              <select id="c-topic" name="topic">
+                <option value="课程交流">课程交流</option>
+                <option value="项目合作">项目合作</option>
+                <option value="实习 / 竞赛">实习 / 竞赛</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="c-message">想说的话 <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" rows="5" maxlength="500" placeholder="写清楚背景和具体问题，我回起来会更准确" required></textarea>
+              <span class="help"><span id="char-count">0</span> / 500 字</span>
+              <span class="error" data-error-for="c-message" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">生成邮件</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="copy-message">复制内容</button>
+            <span class="form-status" id="contact-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="note">邮箱是占位地址，提交前请在 <code>contact.html</code> 里替换成你自己的邮箱。</p>
+        </form>
+      </section>
+
+    </div>
+
+    <div class="divider">END</div>
+
+    <p style="text-align:center;color:var(--muted);font-size:14px">
+      也可以回到 <a href="index.html">首页</a>，或者看看我最近的 <a href="learning.html">学习记录</a>。
+    </p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
