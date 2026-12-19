@@ -1163,3 +1163,35 @@ pre.code .n { color: #9fc1d9; }                        /* 数字/类型 */
 
 .hero-single { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
 .entry-page .section { padding: 42px 0; }
+
+.section-quicknav {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 0 26px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.section-quicknav a {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease;
+}
+.section-quicknav a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+@media (max-width: 560px) {
+  .section-quicknav { padding: 6px; gap: 2px; }
+  .section-quicknav a { padding: 4px 7px; font-size: 12px; }
+}
