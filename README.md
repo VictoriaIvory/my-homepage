@@ -4,7 +4,7 @@
 
 ![首页预览](assets/img/preview-home.png)
 
-这是一个**纯静态**的个人网站，只用原生 HTML / CSS / JavaScript 写成，没有任何框架、构建步骤和外部依赖。双击 `index.html` 就能在浏览器里打开。
+这是一个**纯静态**的个人网站，只用原生 HTML / CSS / JavaScript 写成，没有任何框架和运行时依赖。双击 `index.html` 就能在浏览器里打开；`tools/build.py` 只用于同步公共页头/页脚模板，不运行也不影响页面。
 
 - 作者：陈城鸿，华中科技大学软件学院软件工程专业 2026 级本科生
 - 邮箱：<u202617611@hust.edu.cn>
@@ -50,6 +50,7 @@
 | 脚本 | 原生 JavaScript（ES2017 起），无框架、无打包 |
 | 数据 | 学习记录的新增项存在 `localStorage`（键：`growth.records.v1`），主题存在 `growth.theme` |
 | 部署 | 已部署到 GitHub Pages：<https://victoriaivory.github.io/my-homepage/>（由 `main` 分支根目录发布） |
+| 维护 | 公共页头 / 页脚由 `partials/header.html`、`partials/footer.html` 提供，`tools/build.py` 同步到 5 个页面；改导航或页脚只需改一处。 |
 
 ## 四、如何运行
 
@@ -75,7 +76,7 @@ python3 -m http.server 8000
 
 VS Code 用户也可以安装 Live Server 插件，右键 `index.html` → Open with Live Server。
 
-**无需安装依赖**，没有 `npm install`，没有构建命令。
+**无需安装依赖**，没有 `npm install`，运行页面不需要构建命令；仓库附带的 `tools/build.py` 只负责同步公共页头/页脚模板，可选。
 
 ## 五、目录结构
 
@@ -91,6 +92,11 @@ my-homepage/
 │  ├─ js/main.js            # 全站脚本（主题 / 导航 / 表单 / 筛选 / 标签页）
 │  ├─ img/favicon.svg       # 站点图标
 │  └─ img/preview-home.png  # 首页预览截图（README 使用）
+├─ partials/
+│  ├─ header.html           # 公共页头 / 导航 / 主题切换模板
+│  └─ footer.html           # 公共页脚 / 脚本引用模板
+├─ tools/
+│  └─ build.py              # 把公共页头、页脚同步进 5 个页面
 ├─ .gitignore
 ├─ 提交说明.md              # 作业要求的 100—200 字说明
 └─ README.md                # 本文件
@@ -112,6 +118,15 @@ my-homepage/
 
 打开 `assets/css/style.css` 顶部的 `:root` 和 `html[data-theme="dark"]`，改 CSS 变量即可，全站同步生效。
 
+**修改公共页头 / 页脚（模板化）**
+
+5 个页面的页头和页脚来自同一套模板，不再在每个页面里各写一份：
+
+- `partials/header.html`：页头、导航、主题切换按钮；导航的当前页高亮由脚本根据页面名自动加 `aria-current="page"`。
+- `partials/footer.html`：页脚与全站 `main.js` 引用。
+- 改完模板后运行 `python tools/build.py`，会同步更新 5 个页面；`python tools/build.py --check` 只检查是否同步。
+- 页面本身仍是生成好的纯静态 HTML，直接打开、部署都不需要运行脚本；只在维护页头/页脚时用它。
+
 **本地开发与预览**
 
 ```bash
@@ -127,9 +142,9 @@ python -m http.server 8000
 
 **新增一个页面**
 
-1. 复制一个现有页面（例如 `projects.html`），改名为新页面，保留 `assets/` 相对路径和 `<head>` 里的样式与脚本引用。
+1. 复制一个现有页面（例如 `projects.html`），改名为新页面，保留 `assets/` 相对路径、`<head>` 引用以及页头/页脚标记（`<!-- header:start -->` 等）。
 2. 改 `<title>`、`<meta name="description">` 和 `<main>` 里的内容。
-3. 在全部 5 个页面的 `<nav>` 里加上同一个链接，并在新页面给对应链接加 `aria-current="page"`。
+3. 在 `partials/header.html` 的导航里加链接（使用新的 `{{ACTIVE_新页面}}` 占位符），并在 `tools/build.py` 的 `PAGES` 里登记新页面，然后运行 `python tools/build.py` 生成当前页高亮。
 4. 更新本文件的「一、页面结构」表格和「五、目录结构」。
 5. 本地预览确认导航、主题切换和移动端菜单都正常后，再 `git add` / `git commit` / `git push`。
 
@@ -185,6 +200,7 @@ git push
 
 | 日期 | 内容 |
 |---|---|
+| 2026-12-19 | 提取公共页头/页脚为 `partials/` 模板，并添加 `tools/build.py` 同步脚本；补充模板维护说明 |
 | 2026-12-19 | 补充本地开发、预览与新增页面的操作指南；为代码框入口页补充内容预览与表单样式类 |
 | 2026-12-19 | 推送到 GitHub 仓库并开启 GitHub Pages（main 分支根目录发布），补充仓库/在线地址、提交说明和页面内仓库链接 |
 | 2026-12-19 | 补齐个人信息与联系方式，整理最终目录和 README，修复资源引用、失效链接与两处文案错误 |
