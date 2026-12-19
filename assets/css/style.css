@@ -1160,3 +1160,6 @@ pre.code .n { color: #9fc1d9; }                        /* 数字/类型 */
 }
 .screenshot-figure figcaption a { color: var(--muted); }
 .panel .eyebrow { margin-bottom: 8px; }
+
+.hero-single { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.entry-page .section { padding: 42px 0; }
