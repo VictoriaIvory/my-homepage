@@ -116,12 +116,26 @@
       setOpen(nav.dataset.open !== 'true');
     });
 
+    // 菜单展开时，键盘从按钮按 Tab 可进入菜单；Esc 关闭后把焦点还给按钮
+    navButton.addEventListener('keydown', function (event) {
+      if (event.key === 'Tab' && !event.shiftKey && nav.dataset.open === 'true') {
+        const firstLink = $('a', nav);
+        if (firstLink) {
+          event.preventDefault();
+          firstLink.focus();
+        }
+      }
+    });
+
     $$('a', nav).forEach(function (link) {
       link.addEventListener('click', function () { setOpen(false); });
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape' || nav.dataset.open !== 'true') return;
+      const focusInside = nav.contains(document.activeElement) || document.activeElement === navButton;
+      setOpen(false);
+      if (focusInside) navButton.focus();
     });
 
     window.addEventListener('resize', function () {
@@ -503,7 +517,7 @@
     const statusNode = $('#contact-status');
     const messageField = $('#c-message');
     const counter = $('#char-count');
-    const contactEmail = 'hello@example.com';
+    const contactEmail = 'u202617611@hust.edu.cn';
 
     function setError(id, message) {
       const input = document.getElementById(id);

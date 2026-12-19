@@ -1,10 +1,18 @@
 # 我的成长主页 · My Growth Homepage
 
-> 一个会陪我走过大学四年的个人主页：记录从「不会」到「会」的过程，也可以当作以后找实习、打比赛时的个人名片。
+> 陈城鸿的个人成长主页：记录从「不会」到「会」的过程，也作为以后找实习、参加比赛时的个人名片。
 
 ![首页预览](assets/img/preview-home.png)
 
 这是一个**纯静态**的个人网站，只用原生 HTML / CSS / JavaScript 写成，没有任何框架、构建步骤和外部依赖。双击 `index.html` 就能在浏览器里打开。
+
+- 作者：陈城鸿，华中科技大学软件学院软件工程专业 2026 级本科生
+- 邮箱：<u202617611@hust.edu.cn>
+- GitHub：<https://github.com/VictoriaIvory>
+
+## 项目简介
+
+这个主页记录了 5 条学习记录，涉及 C 语言实验、校园失物招领页、Transformer 自注意力、极限定义和 Git 使用；技能页列出 6 项技能并附 3 段代码证据，项目页整理了 3 个作品，联系页提供邮箱、GitHub 与留言表单。接下来我会每学完一个知识点就补一条「学了什么—卡在哪—怎么解决」的记录，并补充项目截图、仓库链接和技能证据。
 
 ---
 
@@ -16,16 +24,16 @@
 |---|---|---|
 | 首页 · 关于我 | `index.html` | 自我介绍、学习方向、一句话介绍、最新记录、页面导览 |
 | 学习记录 | `learning.html` | 5 条学习记录（时间 / 学了什么 / 遇到什么问题 / 怎么解决或没解决），支持筛选、搜索、新增、删除、导出 |
-| 技能展示 | `skills.html` | 6 项技能，每项都写「用它做过什么」，并配 3 段真实代码 / 配置作为证据 |
+| 技能展示 | `skills.html` | 6 项技能，每项都写「用它做过什么」，并配 3 段代码 / 配置作为证据 |
 | 项目作品 | `projects.html` | 3 个项目，每个都写清：解决什么问题、我负责什么、用了什么技术、最大的困难 |
-| 联系方式 | `contact.html` | 邮箱、GitHub、留言表单；明确不放手机号和住址 |
+| 联系方式 | `contact.html` | 邮箱、GitHub、留言表单；不放手机号、家庭住址等隐私信息 |
 
 ## 二、功能与交互
 
 - **多页面跳转**：顶部导航在 5 个页面之间切换，并用 `aria-current` 标出当前页；移动端折叠为汉堡菜单。
 - **深浅色主题**：右上角按钮切换，选择记在 `localStorage`，刷新后保持；首次访问跟随系统偏好。
 - **学习记录筛选 + 搜索**：按标签（C 语言 / Web 前端 / AI / 数学 / 工具 / 其他）筛选，按关键词实时搜索。
-- **学习记录表单**：填写日期、标签、标题、学了什么、遇到什么问题、怎么解决，保存进浏览器 `localStorage`，可删除、可导出 JSON。
+- **学习记录表单**：填写日期、标签、标题、学了什么、遇到什么问题、怎么解决，保存进浏览器 `localStorage`，新增的记录可删除、可导出 JSON。
 - **留言表单**：校验称呼、邮箱格式、留言长度，通过后生成 `mailto:` 邮件；也可以一键复制内容。
 - **复制按钮**：复制邮箱和 GitHub 地址，优先用 Clipboard API，失败时退回旧方案。
 - **技能证据标签页**：三个代码 / 配置片段之间切换，支持左右方向键、Home、End。
@@ -82,9 +90,8 @@ my-growth-homepage/
 │  ├─ img/favicon.svg       # 站点图标
 │  └─ img/preview-home.png  # 首页预览截图（README 使用）
 ├─ .github/workflows/pages.yml   # GitHub Pages 自动部署
-├─ README.md                # 本文件
-├─ 提示词.md                 # 提交用的「个人网页提示词」
-└─ PERSONALIZE.md           # 个人信息替换清单（提交前必看）
+├─ .gitignore
+└─ README.md                # 本文件
 ```
 
 ## 六、如何更新内容
@@ -103,17 +110,7 @@ my-growth-homepage/
 
 打开 `assets/css/style.css` 顶部的 `:root` 和 `html[data-theme="dark"]`，改 CSS 变量即可，全站同步生效。
 
-## 七、提交前必须替换的信息
-
-页面里目前留有几处**占位信息**，提交前请逐一替换（详见 `PERSONALIZE.md`）：
-
-- `你的名字` → 你的真实姓名
-- `hello@example.com` → 你的邮箱
-- `your-username` → 你的 GitHub 用户名
-- `软件工程 2026 级` / 学校学院名称 → 按你的实际情况改
-- 项目里的仓库链接 → 换成真实链接，或删掉按钮
-
-## 八、作业要求对照
+## 七、作业要求对照
 
 | 作业要求 | 落实情况 |
 |---|---|
@@ -125,34 +122,37 @@ my-growth-homepage/
 | 技术栈不限，HTML/CSS/JS 即可 | 原生 HTML / CSS / JS，零依赖 |
 | 至少 3 个页面且能互相跳转 | 5 个页面，全站共享导航 |
 | 至少使用一次表单或交互元素 | 学习记录表单、留言表单、筛选、搜索、主题切换、标签页 |
-| 代码提交到 Git 仓库，含 README | 本仓库，`git log` 可查提交记录 |
+| 代码提交到 Git 仓库，含 README | 本目录为 Git 仓库，提交记录可用 `git log` 查看；本文件即 README |
 | 浏览器能正常打开 | 纯静态，双击或本地服务器均可 |
 | 鼓励 GitHub Pages 部署 | 已提供 `.github/workflows/pages.yml` |
 
-## 九、部署到 GitHub Pages（可选）
+## 八、发布到 GitHub Pages（可选）
 
-1. 在 GitHub 新建仓库，例如 `my-growth-homepage`，不要勾选初始化 README。
+当前项目已是一个包含完整提交记录的本地 Git 仓库。如果要把它放到 GitHub 上并部署：
+
+1. 在 GitHub 新建仓库 `my-growth-homepage`，不要勾选初始化 README。
 2. 在本地项目目录执行：
 
    ```bash
-   git remote add origin https://github.com/你的用户名/my-growth-homepage.git
+   git remote add origin https://github.com/VictoriaIvory/my-growth-homepage.git
    git branch -M main
    git push -u origin main
    ```
 
 3. 打开仓库 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**。
 4. 推送到 `main` 后，Actions 里的 `Deploy to GitHub Pages` 会自动构建；完成后访问
-   `https://你的用户名.github.io/my-growth-homepage/`。
+   `https://victoriaivory.github.io/my-growth-homepage/`。
 
-## 十、隐私说明
+## 九、隐私说明
 
-页面只公开邮箱和 GitHub 主页，**不包含**手机号、家庭住址、身份证号、学号等敏感信息。
-学习记录表单的数据只保存在访问者自己的浏览器里，不会上传到任何服务器。
+页面只公开学校邮箱和 GitHub 主页，**不包含**手机号、家庭住址、身份证号等敏感信息。
+学习记录的新增项只保存在访问者自己的浏览器里，不会上传到任何服务器；留言表单通过邮件客户端发送，也不经过本站服务器。
 
-## 十一、更新记录
+## 十、更新记录
 
 | 日期 | 内容 |
 |---|---|
+| 2026-12-19 | 补齐个人信息与联系方式，整理最终目录和 README，修复资源引用、失效链接与两处文案错误 |
 | 2026-11-19 | 完成 5 个页面、深浅色主题、学习记录表单与筛选、技能证据标签页、留言表单；补 README 与部署配置 |
 | 2026-11-03 | 整理内容框架：确定「关于我 / 学习记录 / 技能 / 项目 / 联系」五部分 |
 | 2026-09-22 | 建立第一份学习记录，开始用「学了什么 → 卡在哪 → 怎么解决」的格式记笔记 |

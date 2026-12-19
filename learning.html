@@ -48,7 +48,7 @@
   </div>
 </header>
 
-<main id="main" class="page-main">
+<main id="main" class="page-main" tabindex="-1">
   <div class="container">
 
     <header class="page-head">
@@ -80,6 +80,7 @@
     </div>
 
     <!-- 学习记录时间线 -->
+    <h2 class="visually-hidden">学习记录列表</h2>
     <ol class="timeline" id="timeline">
 
       <!-- r1 -->
@@ -89,10 +90,10 @@
             <time datetime="2026-09-22">2026-09-22</time>
             <span class="tag">C 语言</span>
           </div>
-          <h3>从「能看懂」到「能改对」：C 语言实验 1 的七个坑</h3>
+          <h3>从「能看懂」到「能改对」：C 语言实验 1 的三个坑</h3>
           <dl>
             <div><dt>学了什么</dt><dd>表达式求值与优先级、整数除法、scanf / printf 的格式匹配、short 的符号位与基本位运算。</dd></div>
-            <div><dt>遇到什么问题</dt><dd>改错题里 <code>5 / 9</code> 的结果永远是 0；<code>scanf("%d", n)</code> 少写一个 <code>&amp;</code> 程序直接崩；把 <code>double</code> 用 <code>%f</code> 打印出来是一串乱数。</dd></div>
+            <div><dt>遇到什么问题</dt><dd>改错题里 <code>5 / 9</code> 的结果永远是 0；<code>scanf("%d", n)</code> 少写一个 <code>&amp;</code> 程序直接崩；用 <code>scanf("%f", &amp;x)</code> 读 <code>double</code> 时读数不对，换成 <code>%lf</code> 才正常。</dd></div>
             <div><dt>怎么解决</dt><dd>把每个 bug 按「现象 → 原因 → 改法」抄进笔记；改完再跑一遍，用输入输出对比确认真的修好了，而不是「看起来对了」。</dd></div>
             <div><dt>还没解决</dt><dd class="is-open">位段提取 <code>(x &gt;&gt; m) &amp; ((1u &lt;&lt; n) - 1)</code> 还是靠背，没有完全自己想通。</dd></div>
           </dl>
@@ -242,8 +243,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>© <span data-year>2026</span> 你的名字 · 我的成长主页</p>
-    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-11-19">2026-11-19</time></p>
+    <p>© <span data-year>2026</span> 陈城鸿 · 我的成长主页</p>
+    <p>原生 HTML / CSS / JavaScript，无框架<span class="dot">·</span>最近更新 <time datetime="2026-12-19">2026-12-19</time></p>
   </div>
 </footer>
 
