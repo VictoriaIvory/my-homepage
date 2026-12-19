@@ -112,6 +112,27 @@ my-homepage/
 
 打开 `assets/css/style.css` 顶部的 `:root` 和 `html[data-theme="dark"]`，改 CSS 变量即可，全站同步生效。
 
+**本地开发与预览**
+
+```bash
+cd my-homepage
+python -m http.server 8000
+# 浏览器打开 http://localhost:8000
+```
+
+- 5 个页面都通过同一个静态服务器访问，资源和相对路径无需额外配置；Ctrl+C 停止服务。
+- 只改 HTML 时保存后刷新即可；改了 `assets/css/style.css` 或 `assets/js/main.js` 后建议用 Ctrl+F5 强制刷新。
+- VS Code 也可以右键 `index.html` → Open with Live Server。
+- 提交前建议逐个打开 5 个页面，检查导航跳转、深浅色切换、学习记录表单、留言表单和移动端宽度下的导航折叠。
+
+**新增一个页面**
+
+1. 复制一个现有页面（例如 `projects.html`），改名为新页面，保留 `assets/` 相对路径和 `<head>` 里的样式与脚本引用。
+2. 改 `<title>`、`<meta name="description">` 和 `<main>` 里的内容。
+3. 在全部 5 个页面的 `<nav>` 里加上同一个链接，并在新页面给对应链接加 `aria-current="page"`。
+4. 更新本文件的「一、页面结构」表格和「五、目录结构」。
+5. 本地预览确认导航、主题切换和移动端菜单都正常后，再 `git add` / `git commit` / `git push`。
+
 ## 七、作业要求对照
 
 | 作业要求 | 落实情况 |
@@ -164,6 +185,7 @@ git push
 
 | 日期 | 内容 |
 |---|---|
+| 2026-12-19 | 补充本地开发、预览与新增页面的操作指南；为代码框入口页补充内容预览与表单样式类 |
 | 2026-12-19 | 推送到 GitHub 仓库并开启 GitHub Pages（main 分支根目录发布），补充仓库/在线地址、提交说明和页面内仓库链接 |
 | 2026-12-19 | 补齐个人信息与联系方式，整理最终目录和 README，修复资源引用、失效链接与两处文案错误 |
 | 2026-11-19 | 完成 5 个页面、深浅色主题、学习记录表单与筛选、技能证据标签页、留言表单；补 README 与部署配置 |
