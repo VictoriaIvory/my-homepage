@@ -12,8 +12,6 @@
 - GitHub 仓库：<https://github.com/VictoriaIvory/my-homepage>
 - 在线主页：<https://victoriaivory.github.io/my-homepage/>
 
-[![Deploy to GitHub Pages](https://github.com/VictoriaIvory/my-homepage/actions/workflows/pages.yml/badge.svg)](https://github.com/VictoriaIvory/my-homepage/actions/workflows/pages.yml)
-
 ## 项目简介
 
 这个主页记录了 5 条学习记录，涉及 C 语言实验、校园失物招领页、Transformer 自注意力、极限定义和 Git 使用；技能页列出 6 项技能并附 3 段代码证据，项目页整理了 3 个作品，联系页提供邮箱、GitHub 与留言表单。接下来我会每学完一个知识点就补一条「学了什么—卡在哪—怎么解决」的记录，并补充项目截图、仓库链接和技能证据。
@@ -51,7 +49,7 @@
 | 样式 | 原生 CSS：CSS 变量做设计令牌，Grid / Flex 布局，媒体查询响应式，`color-mix()` 做半透明层次 |
 | 脚本 | 原生 JavaScript（ES2017 起），无框架、无打包 |
 | 数据 | 学习记录的新增项存在 `localStorage`（键：`growth.records.v1`），主题存在 `growth.theme` |
-| 部署 | 已部署到 GitHub Pages：<https://victoriaivory.github.io/my-homepage/>（见 `.github/workflows/pages.yml`） |
+| 部署 | 已部署到 GitHub Pages：<https://victoriaivory.github.io/my-homepage/>（由 `main` 分支根目录发布） |
 
 ## 四、如何运行
 
@@ -93,7 +91,6 @@ my-homepage/
 │  ├─ js/main.js            # 全站脚本（主题 / 导航 / 表单 / 筛选 / 标签页）
 │  ├─ img/favicon.svg       # 站点图标
 │  └─ img/preview-home.png  # 首页预览截图（README 使用）
-├─ .github/workflows/pages.yml   # GitHub Pages 自动部署
 ├─ .gitignore
 ├─ 提交说明.md              # 作业要求的 100—200 字说明
 └─ README.md                # 本文件
@@ -129,13 +126,13 @@ my-homepage/
 | 至少使用一次表单或交互元素 | 学习记录表单、留言表单、筛选、搜索、主题切换、标签页 |
 | 代码提交到 Git 仓库，含 README | 已提交到 [GitHub 仓库](https://github.com/VictoriaIvory/my-homepage)，提交历史、README 与本文件中的说明均在仓库内 |
 | 浏览器能正常打开 | 纯静态，双击、本地服务器或在线主页均可 |
-| 鼓励 GitHub Pages 部署 | 已通过 GitHub Actions 部署到 <https://victoriaivory.github.io/my-homepage/> |
+| 鼓励 GitHub Pages 部署 | 已通过 GitHub Pages 部署到 <https://victoriaivory.github.io/my-homepage/> |
 
 ## 八、仓库与在线访问
 
 - GitHub 仓库：<https://github.com/VictoriaIvory/my-homepage>
 - 在线主页：<https://victoriaivory.github.io/my-homepage/>
-- 部署方式：仓库中的 `.github/workflows/pages.yml` 会在推送到 `main` 时自动部署 GitHub Pages。
+- 部署方式：GitHub Pages 已设置为从 `main` 分支的根目录发布，推送到 `main` 后会自动重新构建。
 
 后续更新时，在项目目录执行：
 
@@ -145,7 +142,7 @@ git commit -m "docs: 补充新的学习记录"
 git push
 ```
 
-推送后等待仓库 Actions 里的 `Deploy to GitHub Pages` 完成，刷新在线主页即可。
+推送后等待 1—2 分钟，刷新在线主页即可。
 
 ## 九、提交材料
 
@@ -167,7 +164,7 @@ git push
 
 | 日期 | 内容 |
 |---|---|
-| 2026-12-19 | 推送到 GitHub 仓库并部署 GitHub Pages，补充仓库/在线地址、提交说明和页面内仓库链接 |
+| 2026-12-19 | 推送到 GitHub 仓库并开启 GitHub Pages（main 分支根目录发布），补充仓库/在线地址、提交说明和页面内仓库链接 |
 | 2026-12-19 | 补齐个人信息与联系方式，整理最终目录和 README，修复资源引用、失效链接与两处文案错误 |
 | 2026-11-19 | 完成 5 个页面、深浅色主题、学习记录表单与筛选、技能证据标签页、留言表单；补 README 与部署配置 |
 | 2026-11-03 | 整理内容框架：确定「关于我 / 学习记录 / 技能 / 项目 / 联系」五部分 |
