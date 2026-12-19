@@ -9,6 +9,10 @@
 - 作者：陈城鸿，华中科技大学软件学院软件工程专业 2026 级本科生
 - 邮箱：<u202617611@hust.edu.cn>
 - GitHub：<https://github.com/VictoriaIvory>
+- GitHub 仓库：<https://github.com/VictoriaIvory/my-homepage>
+- 在线主页：<https://victoriaivory.github.io/my-homepage/>
+
+[![Deploy to GitHub Pages](https://github.com/VictoriaIvory/my-homepage/actions/workflows/pages.yml/badge.svg)](https://github.com/VictoriaIvory/my-homepage/actions/workflows/pages.yml)
 
 ## 项目简介
 
@@ -47,7 +51,7 @@
 | 样式 | 原生 CSS：CSS 变量做设计令牌，Grid / Flex 布局，媒体查询响应式，`color-mix()` 做半透明层次 |
 | 脚本 | 原生 JavaScript（ES2017 起），无框架、无打包 |
 | 数据 | 学习记录的新增项存在 `localStorage`（键：`growth.records.v1`），主题存在 `growth.theme` |
-| 部署 | 纯静态，可直接用 GitHub Pages（见 `.github/workflows/pages.yml`） |
+| 部署 | 已部署到 GitHub Pages：<https://victoriaivory.github.io/my-homepage/>（见 `.github/workflows/pages.yml`） |
 
 ## 四、如何运行
 
@@ -60,8 +64,8 @@
 **方式二：本地静态服务器（推荐）**
 
 ```bash
-# 进入项目目录
-cd my-growth-homepage
+# 进入项目目录（clone 本仓库后默认是 my-homepage）
+cd my-homepage
 
 # Python 3 自带服务器，任选其一
 python -m http.server 8000
@@ -78,7 +82,7 @@ VS Code 用户也可以安装 Live Server 插件，右键 `index.html` → Open 
 ## 五、目录结构
 
 ```text
-my-growth-homepage/
+my-homepage/
 ├─ index.html               # 首页 / 关于我
 ├─ learning.html            # 学习记录
 ├─ skills.html              # 技能展示
@@ -91,6 +95,7 @@ my-growth-homepage/
 │  └─ img/preview-home.png  # 首页预览截图（README 使用）
 ├─ .github/workflows/pages.yml   # GitHub Pages 自动部署
 ├─ .gitignore
+├─ 提交说明.md              # 作业要求的 100—200 字说明
 └─ README.md                # 本文件
 ```
 
@@ -122,36 +127,47 @@ my-growth-homepage/
 | 技术栈不限，HTML/CSS/JS 即可 | 原生 HTML / CSS / JS，零依赖 |
 | 至少 3 个页面且能互相跳转 | 5 个页面，全站共享导航 |
 | 至少使用一次表单或交互元素 | 学习记录表单、留言表单、筛选、搜索、主题切换、标签页 |
-| 代码提交到 Git 仓库，含 README | 本目录为 Git 仓库，提交记录可用 `git log` 查看；本文件即 README |
-| 浏览器能正常打开 | 纯静态，双击或本地服务器均可 |
-| 鼓励 GitHub Pages 部署 | 已提供 `.github/workflows/pages.yml` |
+| 代码提交到 Git 仓库，含 README | 已提交到 [GitHub 仓库](https://github.com/VictoriaIvory/my-homepage)，提交历史、README 与本文件中的说明均在仓库内 |
+| 浏览器能正常打开 | 纯静态，双击、本地服务器或在线主页均可 |
+| 鼓励 GitHub Pages 部署 | 已通过 GitHub Actions 部署到 <https://victoriaivory.github.io/my-homepage/> |
 
-## 八、发布到 GitHub Pages（可选）
+## 八、仓库与在线访问
 
-当前项目已是一个包含完整提交记录的本地 Git 仓库。如果要把它放到 GitHub 上并部署：
+- GitHub 仓库：<https://github.com/VictoriaIvory/my-homepage>
+- 在线主页：<https://victoriaivory.github.io/my-homepage/>
+- 部署方式：仓库中的 `.github/workflows/pages.yml` 会在推送到 `main` 时自动部署 GitHub Pages。
 
-1. 在 GitHub 新建仓库 `my-growth-homepage`，不要勾选初始化 README。
-2. 在本地项目目录执行：
+后续更新时，在项目目录执行：
 
-   ```bash
-   git remote add origin https://github.com/VictoriaIvory/my-growth-homepage.git
-   git branch -M main
-   git push -u origin main
-   ```
+```bash
+git add .
+git commit -m "docs: 补充新的学习记录"
+git push
+```
 
-3. 打开仓库 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**。
-4. 推送到 `main` 后，Actions 里的 `Deploy to GitHub Pages` 会自动构建；完成后访问
-   `https://victoriaivory.github.io/my-growth-homepage/`。
+推送后等待仓库 Actions 里的 `Deploy to GitHub Pages` 完成，刷新在线主页即可。
 
-## 九、隐私说明
+## 九、提交材料
+
+| 材料 | 位置 |
+|---|---|
+| 网页源代码 | 5 个 HTML 页面 + `assets/` |
+| 项目说明与运行方式 | 本文件 `README.md` |
+| 首页截图 | `assets/img/preview-home.png` |
+| 100—200 字说明 | [`提交说明.md`](提交说明.md) |
+| Git 仓库与提交记录 | <https://github.com/VictoriaIvory/my-homepage> |
+| 在线主页 | <https://victoriaivory.github.io/my-homepage/> |
+
+## 十、隐私说明
 
 页面只公开学校邮箱和 GitHub 主页，**不包含**手机号、家庭住址、身份证号等敏感信息。
 学习记录的新增项只保存在访问者自己的浏览器里，不会上传到任何服务器；留言表单通过邮件客户端发送，也不经过本站服务器。
 
-## 十、更新记录
+## 十一、更新记录
 
 | 日期 | 内容 |
 |---|---|
+| 2026-12-19 | 推送到 GitHub 仓库并部署 GitHub Pages，补充仓库/在线地址、提交说明和页面内仓库链接 |
 | 2026-12-19 | 补齐个人信息与联系方式，整理最终目录和 README，修复资源引用、失效链接与两处文案错误 |
 | 2026-11-19 | 完成 5 个页面、深浅色主题、学习记录表单与筛选、技能证据标签页、留言表单；补 README 与部署配置 |
 | 2026-11-03 | 整理内容框架：确定「关于我 / 学习记录 / 技能 / 项目 / 联系」五部分 |
